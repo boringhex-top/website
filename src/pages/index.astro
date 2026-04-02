@@ -1,0 +1,312 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const featuredProjects = [
+  {
+    name: '示例项目 A',
+    description: '这是一个开源硬件项目的示例描述。展示产品的核心功能和特点。',
+    image: '/images/placeholder.jpg',
+    link: '/docs/'
+  },
+  {
+    name: '示例项目 B',
+    description: '这是另一个开源硬件项目的示例描述。介绍项目的技术亮点。',
+    image: '/images/placeholder.jpg',
+    link: '/docs/'
+  },
+  {
+    name: '示例项目 C',
+    description: '这是第三个开源硬件项目的示例描述。说明项目的应用场景。',
+    image: '/images/placeholder.jpg',
+    link: '/docs/'
+  }
+];
+---
+
+<Layout title="boringhex-top - 开源硬件项目">
+  <Navbar />
+  
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title">boringhex-top</h1>
+          <p class="hero-subtitle">开源硬件设计与分享平台</p>
+          <p class="hero-description">
+            专注于开源硬件项目的开发与分享，提供完整的设计文档、
+            固件源码和使用指南。
+          </p>
+          <div class="hero-actions">
+            <a href="/docs/" class="btn btn-primary">浏览项目</a>
+            <a href="https://github.com/boringhex-top" class="btn btn-secondary" target="_blank" rel="noopener">
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section class="projects">
+      <div class="container">
+        <h2 class="section-title">精选项目</h2>
+        <div class="projects-grid">
+          {featuredProjects.map(project => (
+            <a href={project.link} class="project-card">
+              <div class="project-image">
+                <div class="project-placeholder">{project.name[0]}</div>
+              </div>
+              <div class="project-info">
+                <h3 class="project-name">{project.name}</h3>
+                <p class="project-desc">{project.description}</p>
+                <span class="project-link">查看详情 →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+      <div class="container">
+        <h2 class="section-title">我们的特点</h2>
+        <div class="features-grid">
+          <div class="feature">
+            <div class="feature-icon">🔧</div>
+            <h3>开源硬件</h3>
+            <p>所有项目完全开源，提供完整的原理图、PCB 设计文件和 BOM 清单</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">📚</div>
+            <h3>详细文档</h3>
+            <p>每个项目都配有详细的使用文档和教程，帮助快速上手</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🤝</div>
+            <h3>社区驱动</h3>
+            <p>欢迎提交 Issue 和 PR，一起完善开源硬件生态</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  /* Hero Section */
+  .hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    padding: 6rem 0;
+    text-align: center;
+  }
+
+  .hero-content {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .hero-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-subtitle {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+  }
+
+  .hero-description {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    opacity: 0.85;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.875rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: #fff;
+    color: #667eea;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    text-decoration: none;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.5);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: #fff;
+    text-decoration: none;
+  }
+
+  /* Projects Section */
+  .projects {
+    padding: 5rem 0;
+    background: #f6f8fa;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--text);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .project-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: all 0.3s;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    text-decoration: none;
+  }
+
+  .project-image {
+    height: 180px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .project-placeholder {
+    width: 80px;
+    height: 80px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .project-info {
+    padding: 1.5rem;
+  }
+
+  .project-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .project-desc {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .project-link {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  /* Features Section */
+  .features {
+    padding: 5rem 0;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+  }
+
+  .feature {
+    text-align: center;
+  }
+
+  .feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .feature h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  .feature p {
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero {
+      padding: 4rem 0;
+    }
+
+    .hero-title {
+      font-size: 2.25rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+    }
+
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .features-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

@@ -1,0 +1,198 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="关于我们 - boringhex-top">
+  <Navbar />
+  
+  <main class="page-content">
+    <div class="container">
+      <div class="page-header">
+        <h1>关于 boringhex-top</h1>
+        <p class="page-subtitle">开源硬件设计与分享平台</p>
+      </div>
+
+      <div class="content-section">
+        <h2>我们的故事</h2>
+        <p>
+          boringhex-top 是一个专注于开源硬件项目的开发与分享平台。我们相信开源的力量，
+          致力于将优秀的硬件设计分享给更多人，让创客和开发者能够基于我们的作品进行二次创作和改进。
+        </p>
+        <p>
+          在这里，你可以找到完整的硬件设计文件、固件源码以及详细的使用文档。
+          无论你是硬件爱好者、学生还是专业工程师，都能在这里找到有用的资源。
+        </p>
+      </div>
+
+      <div class="content-section">
+        <h2>我们的使命</h2>
+        <div class="mission-grid">
+          <div class="mission-item">
+            <span class="mission-number">01</span>
+            <h3>开放共享</h3>
+            <p>所有项目完全开源，提供原理图、PCB、BOM 等完整设计资料</p>
+          </div>
+          <div class="mission-item">
+            <span class="mission-number">02</span>
+            <h3>降低门槛</h3>
+            <p>提供详尽的文档和教程，帮助新手快速入门硬件开发</p>
+          </div>
+          <div class="mission-item">
+            <span class="mission-number">03</span>
+            <h3>社区共建</h3>
+            <p>欢迎社区贡献，通过 Issue 和 PR 一起完善项目</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-section">
+        <h2>开源许可</h2>
+        <p>
+          除非特别说明，我们的项目均采用 MIT 许可证开源。你可以自由使用、修改和分发，
+          只需保留原始许可证声明即可。
+        </p>
+        <div class="license-box">
+          <h4>MIT License</h4>
+          <p class="license-text">
+            Copyright (c) 2026 boringhex-top<br><br>
+            在此授予任何获得本软件及相关文档文件（"软件"）的人免费许可，
+            可以不受限制地处理本软件，包括但不限于使用、复制、修改、合并、发布、分发、
+            再许可和/或销售软件副本的权利。
+          </p>
+          <a href="https://github.com/boringhex-top/website/blob/main/LICENSE" target="_blank" rel="noopener">
+            查看完整许可证 →
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .page-content {
+    padding: 3rem 0 5rem;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .page-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  .page-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-light);
+  }
+
+  .content-section {
+    max-width: 800px;
+    margin: 0 auto 4rem;
+  }
+
+  .content-section:last-child {
+    margin-bottom: 0;
+  }
+
+  .content-section h2 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+
+  .content-section p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .mission-grid {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .mission-item {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: #f6f8fa;
+    border-radius: 12px;
+  }
+
+  .mission-number {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1;
+  }
+
+  .mission-item h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .mission-item p {
+    font-size: 1rem;
+    margin: 0;
+    color: var(--text-light);
+  }
+
+  .license-box {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: #f6f8fa;
+    border-radius: 12px;
+    border-left: 4px solid var(--primary);
+  }
+
+  .license-box h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+
+  .license-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    font-family: monospace;
+  }
+
+  @media (min-width: 640px) {
+    .mission-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .mission-item {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .page-header h1 {
+      font-size: 2rem;
+    }
+
+    .mission-item {
+      flex-direction: row;
+      text-align: left;
+    }
+  }
+</style>

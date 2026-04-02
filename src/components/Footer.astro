@@ -1,0 +1,79 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>boringhex-top</h3>
+        <p>开源硬件项目分享平台</p>
+      </div>
+      <div class="footer-section">
+        <h4>链接</h4>
+        <ul>
+          <li><a href="https://github.com/boringhex-top" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="/docs/">文档</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>许可</h4>
+        <p>MIT License</p>
+        <p>&copy; {currentYear} boringhex-top</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--bg-dark);
+    color: #fff;
+    padding: 3rem 0 2rem;
+    margin-top: 4rem;
+  }
+
+  .footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+  }
+
+  .footer-section h3,
+  .footer-section h4 {
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  .footer-section h3 {
+    font-size: 1.25rem;
+  }
+
+  .footer-section h4 {
+    font-size: 1rem;
+    color: var(--text-light);
+  }
+
+  .footer-section p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-section ul {
+    list-style: none;
+  }
+
+  .footer-section li {
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-section a {
+    color: var(--text-light);
+    font-size: 0.9rem;
+  }
+
+  .footer-section a:hover {
+    color: #fff;
+  }
+</style>

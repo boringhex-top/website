@@ -1,0 +1,264 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const contactMethods = [
+  {
+    icon: '🐙',
+    title: 'GitHub',
+    description: '关注我们的 GitHub 组织，查看所有开源项目',
+    link: 'https://github.com/boringhex-top',
+    linkText: 'github.com/boringhex-top'
+  },
+  {
+    icon: '📧',
+    title: 'Email',
+    description: '有问题或建议？欢迎发送邮件联系我们',
+    link: 'mailto:contact@boringhex.top',
+    linkText: 'contact@boringhex.top'
+  },
+  {
+    icon: '🐛',
+    title: 'Issues',
+    description: '在项目仓库提交 Issue，反馈问题或提出建议',
+    link: 'https://github.com/boringhex-top/website/issues',
+    linkText: '提交 Issue'
+  }
+];
+
+const contributionWays = [
+  {
+    title: '提交 Bug 报告',
+    description: '发现问题？请在对应项目提交 Issue，描述问题现象和复现步骤。'
+  },
+  {
+    title: '贡献代码',
+    description: 'Fork 项目仓库，修改后提交 Pull Request。我们会尽快审核合并。'
+  },
+  {
+    title: '完善文档',
+    description: '帮助改进文档、翻译或添加教程，让更多人受益。'
+  },
+  {
+    title: '分享项目',
+    description: '将我们的项目分享给更多人，帮助开源社区成长。'
+  }
+];
+---
+
+<Layout title="联系我们 - boringhex-top">
+  <Navbar />
+  
+  <main class="page-content">
+    <div class="container">
+      <div class="page-header">
+        <h1>联系我们</h1>
+        <p class="page-subtitle">有问题或建议？我们期待你的反馈</p>
+      </div>
+
+      <!-- Contact Methods -->
+      <div class="contact-grid">
+        {contactMethods.map(method => (
+          <a href={method.link} class="contact-card" target="_blank" rel="noopener">
+            <div class="contact-icon">{method.icon}</div>
+            <h3 class="contact-title">{method.title}</h3>
+            <p class="contact-desc">{method.description}</p>
+            <span class="contact-link">{method.linkText} →</span>
+          </a>
+        ))}
+      </div>
+
+      <!-- Contribution Section -->
+      <div class="contribution-section">
+        <h2>参与贡献</h2>
+        <p class="contribution-intro">
+          boringhex-top 是社区驱动的开源项目，欢迎以各种方式参与贡献！
+        </p>
+        
+        <div class="contribution-grid">
+          {contributionWays.map(way => (
+            <div class="contribution-item">
+              <h3>{way.title}</h3>
+              <p>{way.description}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="contribution-cta">
+          <a href="https://github.com/boringhex-top" class="btn btn-primary" target="_blank" rel="noopener">
+            访问 GitHub 组织
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .page-content {
+    padding: 3rem 0 5rem;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .page-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  .page-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-light);
+  }
+
+  /* Contact Grid */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 5rem;
+  }
+
+  .contact-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s;
+  }
+
+  .contact-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 4px 16px rgba(33, 150, 243, 0.1);
+    transform: translateY(-2px);
+    text-decoration: none;
+  }
+
+  .contact-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .contact-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  .contact-desc {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .contact-link {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  /* Contribution Section */
+  .contribution-section {
+    background: #f6f8fa;
+    border-radius: 16px;
+    padding: 3rem;
+  }
+
+  .contribution-section h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+
+  .contribution-intro {
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 3rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .contribution-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .contribution-item {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .contribution-item h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  .contribution-item p {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .contribution-cta {
+    text-align: center;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.875rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+    text-decoration: none;
+  }
+
+  @media (max-width: 768px) {
+    .page-header h1 {
+      font-size: 2rem;
+    }
+
+    .contribution-section {
+      padding: 2rem 1.5rem;
+    }
+
+    .contribution-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
